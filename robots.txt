@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /order.html
+
+Sitemap: https://prodentim-co.vercel.app/sitemap.xml

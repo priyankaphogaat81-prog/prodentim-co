@@ -257,3 +257,22 @@ h1{font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.12}
 .orbit-slot{--r:185px}
 @media(max-width:900px) and (min-width:561px){.orbit-slot{--r:140px}}
 @media(max-width:560px){.orbit-slot{--r:105px}}
+
+/* ===== Fix v5 — ACCURATE orbit circle. Bottle exactly centred. Cards balanced. ===== */
+/* The bob animation used to override the chip's translate(-50%,-50%) centring, so every
+   chip sat down-right of its ring point by a different amount. chipBob keeps the centring. */
+@keyframes chipBob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 8px))}}
+.orbit-chip{animation-name:chipBob}
+.hero-visual img{width:min(54%,280px)}
+.orbit-slot{--r:195px}
+.orbit-slot.s1{--a:0deg}.orbit-slot.s2{--a:51.4deg}.orbit-slot.s3{--a:102.9deg}.orbit-slot.s4{--a:154.3deg}.orbit-slot.s5{--a:205.7deg}.orbit-slot.s6{--a:257.1deg}.orbit-slot.s7{--a:308.6deg}
+.orbit-ring,.orbit-counter{animation-duration:80s}
+.orbit-track{position:absolute;top:50%;left:50%;width:390px;height:390px;transform:translate(-50%,-50%);border:1.5px dashed rgba(201,162,39,.45);border-radius:50%;z-index:1;pointer-events:none}
+@keyframes floaty{0%,100%{transform:translateY(0) perspective(1000px) rotateY(-2deg) rotateX(1deg)}50%{transform:translateY(-5px) perspective(1000px) rotateY(2deg) rotateX(-1deg)}}
+.hero-visual img{animation-duration:7s}
+/* Equal-height cards, no empty white space from one long card stretching the rest */
+.grid2,.grid3,.grid4{align-items:stretch}
+.grid2 .card,.grid3 .card,.grid4 .card{height:100%;display:flex;flex-direction:column}
+.grid2 .card p:last-child,.grid3 .card p:last-child,.grid4 .card p:last-child{margin-bottom:0}
+@media(max-width:900px) and (min-width:561px){.orbit-slot{--r:140px}.orbit-track{width:280px;height:280px}}
+@media(max-width:560px){.orbit-slot{--r:105px}.orbit-track{width:210px;height:210px}}

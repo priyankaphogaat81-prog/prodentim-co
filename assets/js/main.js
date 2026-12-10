@@ -67,19 +67,14 @@
         var r=heroVis.getBoundingClientRect();
         var x=(e.clientX-r.left)/r.width-0.5, y=(e.clientY-r.top)/r.height-0.5;
         heroImg.style.transform='translateY(-6px) perspective(1000px) rotateY('+(x*8)+'deg) rotateX('+(-y*6)+'deg)';
-        heroVis.querySelectorAll('.orbit-chip').forEach(function(chip,i){
-          var depth=(i%3+1)*4; chip.style.translate=(-x*depth)+'px '+(-y*depth)+'px';
-        });
-        var ring=heroVis.querySelector('.orbit-ring');
-        if(ring){ ring.style.marginLeft=(x*10)+'px'; ring.style.marginTop=(y*8)+'px'; }
+        /* Ring and chips stay exactly on their circle; only the bottle tilts. */
         heroVis.querySelectorAll('.bokeh').forEach(function(b,i){
           b.style.translate=(x*(6+i*3))+'px '+(y*(6+i*3))+'px';
         });
       });
       heroVis.addEventListener('mouseleave',function(){
         heroImg.style.transform='';
-        heroVis.querySelectorAll('.orbit-chip,.bokeh').forEach(function(el){ el.style.translate=''; });
-        var ring2=heroVis.querySelector('.orbit-ring'); if(ring2){ ring2.style.marginLeft=''; ring2.style.marginTop=''; }
+        heroVis.querySelectorAll('.bokeh').forEach(function(el){ el.style.translate=''; });
       });
     }
     document.querySelectorAll('.card,.price-card,.ref-card,.blog-card').forEach(function(card){
